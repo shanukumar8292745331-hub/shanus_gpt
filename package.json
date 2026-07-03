@@ -1,0 +1,10 @@
+{
+  "name": "shanus-gpt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SHANU'S GPT — static HTML/CSS/JS frontend with a secure PHP (api.php) Gemini backend. Upload to any PHP host.",
+  "scripts": {
+    "dev": "php -d output_buffering=0 -S 0.0.0.0:3000 -t .",
+    "start": "php -d output_buffering=0 -S 0.0.0.0:3000 -t ."
+  }
+}

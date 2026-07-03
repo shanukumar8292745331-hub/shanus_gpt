@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#030712" />
+  <meta name="description" content="SHANU'S GPT — a premium, AI chatbot powered by Google Gemini." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%2310a37f' /><path d='M12 3L13.5 10.5L21 12L13.5 13.5L12 21L10.5 13.5L3 12L10.5 10.5L12 3Z' fill='white' /></svg>" />
+  <title>SHANU'S GPT | Professional AI</title>
+    <!-- SECURITY SCRIPT START -->
+  <script>
+    // Right-click disable karne ke liye
+    document.addEventListener('contextmenu', event => event.preventDefault());
+
+    // F12 aur Inspect element shortcuts disable karne ke liye
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'F12') {
+        event.preventDefault();
+      }
+      if (event.ctrlKey && event.shiftKey && (event.key === 'I' || event.key === 'J' || event.key === 'C')) {
+        event.preventDefault();
+      }
+      if (event.ctrlKey && event.key === 'U') {
+        event.preventDefault();
+      }
+    });
+  </script>
+  <!-- SECURITY SCRIPT END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="index.css" />
+  <script src="animation.js"></script>
+<link rel="stylesheet" href="animation.css" />
+  <style>
+    /* Input box ke aas-paas ka blackish/shadow effect hatane ke liye */
+    .composer-wrap {
+      background: transparent !important;
+      background-image: none !important;
+    }
+    
+    .composer-wrap::before {
+      display: none !important;
+    }
+    /* --- CORE PROFESSIONAL TYPOGRAPHY & LAYOUT --- */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #030712;
+      color: #f8fafc;
+    }
+
+    .landing-nav {
+      flex: 1;
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .landing-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .landing-nav-item:hover,
+    .landing-nav-item.active {
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+    }
+
+    .landing-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px 40px;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    /* --- SLEEK CORPORATE PROMPT BOX --- */
+    .landing-prompt-box {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto 50px auto;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .landing-prompt-box:hover {
+      transform: translateY(-2px);
+    }
+
+    .landing-composer-mock {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .landing-prompt-box:hover .landing-composer-mock {
+      border-color: rgba(59, 130, 246, 0.4);
+      box-shadow: 0 15px 50px -10px rgba(37, 99, 235, 0.15);
+    }
+
+    .landing-composer-mock .mock-input {
+      flex: 1;
+      color: #cbd5e1;
+      font-size: 15px;
+      text-align: left;
+      font-weight: 400;
+    }
+
+    /* --- PREMIUM BUTTONS --- */
+    .landing-auth-buttons {
+      display: flex;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    .landing-auth-buttons .login-btn {
+      padding: 8px 20px;
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-weight: 500;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .landing-auth-buttons .login-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .landing-auth-buttons .signup-btn {
+      padding: 8px 24px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      font-weight: 500;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .landing-auth-buttons .signup-btn:hover {
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5);
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    /* --- SUGGESTION CARDS --- */
+    .landing-suggestions {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    
+    .suggestion-card {
+        background: rgba(15, 23, 42, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 16px;
+        text-align: left;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(8px);
+    }
+    .suggestion-card:hover {
+        background: rgba(30, 41, 59, 0.6);
+        border-color: rgba(59, 130, 246, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .suggestion-title {
+        display: block;
+        color: #f1f5f9;
+        font-weight: 500;
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .suggestion-desc {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .feature-icon {
+      width: 18px;
+      height: 18px;
+      opacity: 0.7;
+    }
+
+    /* --- GLASSMORPHISM SIDEBAR & TOPBAR --- */
+    .sidebar {
+      width: 250px !important;
+      background: rgba(3, 7, 18, 0.65) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.04) !important;
+      z-index: 10;
+    }
+
+    .topbar {
+      background: linear-gradient(to bottom, rgba(3, 7, 18, 0.9), transparent) !important;
+      border-bottom: none !important;
+      padding: 20px 24px !important;
+    }
+
+    /* --- PROFESSIONAL FLUID BACKGROUND --- */
+    .premium-bg-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      background: #030712;
+      overflow: hidden;
+    }
+
+    .corporate-glow {
+      position: absolute;
+      width: 1000px;
+      height: 1000px;
+      border-radius: 50%;
+      filter: blur(150px);
+      opacity: 0.25;
+      pointer-events: none;
+    }
+    
+    .glow-1 {
+      top: -30%;
+      right: -10%;
+      background: radial-gradient(circle, #1e3a8a 0%, transparent 60%);
+      animation: gentleFloat1 18s ease-in-out infinite alternate;
+    }
+    
+    .glow-2 {
+      bottom: -30%;
+      left: -10%;
+      background: radial-gradient(circle, #0284c7 0%, transparent 60%);
+      animation: gentleFloat2 22s ease-in-out infinite alternate;
+    }
+
+    #professional-particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .app, .main { background: transparent !important; }
+
+    @keyframes gentleFloat1 {
+      0% { transform: translate(0px, 0px) scale(0.9); }
+      50% { transform: translate(-50px, 60px) scale(1.1); }
+      100% { transform: translate(30px, -40px) scale(0.95); }
+    }
+    @keyframes gentleFloat2 {
+      0% { transform: translate(0px, 0px) scale(1.1); }
+      50% { transform: translate(60px, -60px) scale(0.9); }
+      100% { transform: translate(-40px, 40px) scale(1.05); }
+    }
+    
+    .floating-logo {
+        animation: subtleFloat 6s ease-in-out infinite;
+    }
+    @keyframes subtleFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <!-- BACKGROUND LAYERS -->
+  <div class="premium-bg-wrapper">
+    <div class="corporate-glow glow-1"></div>
+    <div class="corporate-glow glow-2"></div>
+    <canvas id="professional-particles"></canvas>
+  </div>
+
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigation">
+      <div class="sidebar-header" style="padding: 24px 20px;">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <rect width="24" height="24" rx="6" fill="#10a37f" />
+              <path d="M12 3L13.5 10.5L21 12L13.5 13.5L12 21L10.5 13.5L3 12L10.5 10.5L12 3Z" fill="#ffffff" />
+            </svg>
+          </div>
+          <span class="brand-name" style="font-weight: 600; letter-spacing: 0.5px;">SHANU'S GPT</span>
+        </div>
+      </div>
+
+      <nav class="landing-nav">
+        <a href="#" class="landing-nav-item active"><svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Workspace</a>
+        <a href="#" class="landing-nav-item"><svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 17 22 12"></polyline></svg>Capabilities</a>
+        <a href="#" class="landing-nav-item"><svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>Documentation</a>
+      </nav>
+
+      <!-- YAHAN SE BORDER HATA DIYA GAYA HAI -->
+      <div class="sidebar-footer">
+        <div style="padding: 16px; font-size: 12px; color: #64748b; text-align: center;">
+     Designed & Built by Shanu<br>
+© 2026 — All rights reserved
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title" style="font-weight: 600; color: #e2e8f0;"></div>
+        <div class="landing-auth-buttons">
+          <a href="login.html" class="login-btn">Log In</a>
+          <a href="signup.html" class="signup-btn">Sign up</a>
+        </div>
+      </header>
+
+      <div class="landing-hero" style="position: relative; z-index: 2;">
+        
+        <div class="floating-logo" style="display: flex; justify-content: center; align-items: center; width: 64px; height: 64px; margin-bottom: 12px; background-color: #10a37f; box-shadow: 0 0 45px 10px rgba(16, 163, 127, 0.35); border-radius: 18px; opacity: 1 !important; visibility: visible !important;">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none">
+            <path d="M12 3L13.5 10.5L21 12L13.5 13.5L12 21L10.5 13.5L3 12L10.5 10.5L12 3Z" fill="#ffffff" />
+          </svg>
+        </div>
+
+        <div style="font-size: 16px; font-weight: 700; color: #10a37f; letter-spacing: 1.5px; margin-bottom: 24px; opacity: 1 !important; visibility: visible !important;">
+          SHANU'S GPT
+        </div>
+
+        <h1 class="welcome-title reveal-up stagger-2" style="margin-top: 0px; margin-bottom: 12px; font-weight: 600; font-size: 42px; color: #f8fafc; letter-spacing: -0.5px;">
+            How can I help you today?
+        </h1>
+        <p class="welcome-sub reveal-up stagger-3" style="margin-bottom: 48px; font-size: 16px; color: #94a3b8; font-weight: 400;">
+          Ask me anything... even the weird stuff.
+        </p>
+
+        <!-- Professional Mock Prompt Box -->
+        <a href="login.html" class="reveal-up stagger-4" style="text-decoration: none; display: block; width: 100%;">
+          <div class="landing-prompt-box">
+            <div class="landing-composer-mock composer">
+              <button class="icon-btn attach-btn" aria-label="Upload data" disabled style="color: #64748b;">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a5 5 0 01-7.07-7.07l9.19-9.19a3 3 0 014.24 4.24l-9.2 9.19a1 1 0 01-1.41-1.41l8.49-8.49" /></svg>
+              </button>
+              <div class="mock-input">Ask me anything...</div>
+              <button class="send-btn" aria-label="Send message" style="opacity: 0.8; background: #2563eb; color: white; border-radius: 6px; padding: 6px;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </div>
+          </div>
+        </a>
+
+        <!-- Suggestion Cards -->
+        <div class="landing-suggestions suggestions reveal-up stagger-5">
+          <button class="suggestion-card" onclick="window.location.href='login.html'">
+            <span class="suggestion-title">Data Analysis</span>
+            <span class="suggestion-desc">Summarize Q3 financial reports</span>
+          </button>
+          <button class="suggestion-card" onclick="window.location.href='login.html'">
+            <span class="suggestion-title">Code Generation</span>
+            <span class="suggestion-desc">Write an optimized React hook</span>
+          </button>
+          <button class="suggestion-card" onclick="window.location.href='login.html'">
+            <span class="suggestion-title">Strategic Planning</span>
+            <span class="suggestion-desc">Draft a 30-day marketing roadmap</span>
+          </button>
+          <button class="suggestion-card" onclick="window.location.href='login.html'">
+            <span class="suggestion-title">Technical Writing</span>
+            <span class="suggestion-desc">Create API documentation structure</span>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- PROFESSIONAL FLUID ANIMATION SCRIPT -->
+  <script>
+    const canvas = document.getElementById('professional-particles');
+    const ctx = canvas.getContext('2d');
+
+    let particlesArray = [];
+    let ripples = [];
+    const numberOfParticles = 90;
+
+    let mouse = { x: null, y: null, radius: 150 };
+    
+    // Mouse Events
+    window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+    window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+    window.addEventListener('mousedown', (e) => {
+        ripples.push(new Ripple(e.x, e.y));
+        particlesArray.forEach(p => {
+            let dx = p.x - e.x;
+            let dy = p.y - e.y;
+            let dist = Math.hypot(dx, dy);
+            if (dist < 250) {
+                p.vx += (dx / dist) * 4; 
+                p.vy += (dy / dist) * 4;
+            }
+        });
+    });
+
+    function initCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+
+    class Ripple {
+        constructor(x, y) {
+            this.x = x;
+            this.y = y;
+            this.radius = 0;
+            this.opacity = 0.6;
+        }
+        update() {
+            this.radius += 4;
+            this.opacity -= 0.015;
+        }
+        draw() {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, this.opacity);
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+        }
+    }
+
+    class CorporateNode {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.5 + 0.5;
+        this.vx = (Math.random() - 0.5) * 0.8;
+        this.vy = (Math.random() - 0.5) * 0.8;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+        if (Math.abs(this.vx) > 0.8) this.vx *= 0.95;
+        if (Math.abs(this.vy) > 0.8) this.vy *= 0.95;
+
+        if (mouse.x !== null && mouse.y !== null) {
+          let dx = mouse.x - this.x;
+          let dy = mouse.y - this.y;
+          let dist = Math.hypot(dx, dy);
+          
+          if (dist < mouse.radius) {
+            let force = (mouse.radius - dist) / mouse.radius;
+            this.x -= (dx / dist) * force * 1.2;
+            this.y -= (dy / dist) * force * 1.2;
+          }
+        }
+      }
+
+      draw() {
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawNeuralNetwork() {
+      for (let a = 0; a < particlesArray.length; a++) {
+        for (let b = a + 1; b < particlesArray.length; b++) {
+          let dx = particlesArray[a].x - particlesArray[b].x;
+          let dy = particlesArray[a].y - particlesArray[b].y;
+          let dist = Math.hypot(dx, dy);
+
+          if (dist < 150) {
+            let opacity = (1 - (dist / 150)) * 0.25;
+            ctx.strokeStyle = `rgba(59, 130, 246, ${opacity})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+            ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function setup() {
+      particlesArray = [];
+      ripples = [];
+      for (let i = 0; i < numberOfParticles; i++) {
+        particlesArray.push(new CorporateNode());
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawNeuralNetwork();
+      for (let i = 0; i < particlesArray.length; i++) {
+        particlesArray[i].update();
+        particlesArray[i].draw();
+      }
+      for (let i = ripples.length - 1; i >= 0; i--) {
+          ripples[i].update();
+          ripples[i].draw();
+          if (ripples[i].opacity <= 0) ripples.splice(i, 1);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    setup();
+    loop();
+  </script>
+</body>
+
+</html>
